@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《过秦论》课下注释 · 男女队抢答闯关</title>
+<style>
+  :root{
+    --paper:#f6f1e4;
+    --card:#fffdf7;
+    --ink:#2b2b2b;
+    --sub:#6b6252;
+    --line:#d9cfb7;
+    --red:#b23a2b;
+    --red-soft:#f7e3dc;
+    --green:#2f7d4f;
+    --green-soft:#e4f2e8;
+    --blue:#3b5b8c;
+    --blue-soft:#e8eef6;
+    --shadow:0 10px 28px rgba(60,50,30,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",SimSun,Arial,sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:"STKaiti","KaiTi","Microsoft YaHei",serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+  .screen{display:none}
+  .screen.show{display:block}
+
+  .hero{text-align:center;padding:24px 0 18px;border-bottom:2px solid var(--line);margin-bottom:24px}
+  .seal{
+    display:inline-block;border:3px solid var(--red);color:var(--red);
+    padding:5px 14px;font-family:"STKaiti","KaiTi",serif;font-size:22px;font-weight:800;
+    letter-spacing:4px;transform:rotate(-2deg);margin-bottom:12px;
+  }
+  .hero h1{font-size:40px;margin:0 0 8px;letter-spacing:3px}
+  .hero p{margin:4px 0;color:var(--sub);font-size:17px}
+  .start-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+  .start-card h2{margin:0 0 18px;font-size:26px;color:var(--red)}
+  .setting-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;font-size:18px}
+  .setting-row>span:first-child{min-width:110px;font-weight:800}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button,.ghost{
+    border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;
+    padding:9px 16px;font-size:17px;cursor:pointer;
+  }
+  .seg button.on{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:800}
+  .rule{background:#f3ecdb;border-left:5px solid var(--red);padding:14px 16px;border-radius:8px;color:var(--sub);font-size:16px}
+  .big-btn{
+    border:0;border-radius:12px;background:var(--red);color:#fff;
+    padding:14px 30px;font-size:21px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #8d2c21;
+  }
+  .big-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8d2c21}
+  .big-btn.blue{background:var(--blue);box-shadow:0 4px 0 #28416a}
+  .big-btn.green{background:var(--green);box-shadow:0 4px 0 #245c39}
+  .start-actions{text-align:center;margin-top:22px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .round-chip{font-size:20px;font-weight:800;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:6px 16px;background:var(--card)}
+  .score-pair{display:flex;gap:12px;flex:1;justify-content:center;flex-wrap:wrap}
+  .score-box{
+    min-width:180px;background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:8px 16px;text-align:center;box-shadow:var(--shadow)
+  }
+  .score-box.left{border-color:var(--blue)}
+  .score-box.right{border-color:var(--red)}
+  .score-box .nm{font-size:17px;font-weight:800}
+  .score-box.left .nm{color:var(--blue)}
+  .score-box.right .nm{color:var(--red)}
+  .score-box b{display:block;font-size:32px;line-height:1.1}
+  .bars{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+  .bar-row{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);margin:5px 0}
+  .bar-row>span:first-child{width:96px;flex:none}
+  .bar-row>span:last-child{width:62px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+  .bar{flex:1;height:12px;background:#e8e1cf;border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px}
+  .bar.time>i{background:var(--red)}
+
+  .qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:16px;color:var(--sub);margin-bottom:10px}
+  .type-tag{background:var(--red-soft);color:var(--red);border-radius:999px;padding:4px 12px;font-weight:800}
+  .stem{font-size:25px;font-weight:800;margin:6px 0 12px}
+  .sentence{
+    font-size:30px;line-height:1.9;background:#f8f3e6;border-left:6px solid var(--red);
+    border-radius:10px;padding:16px 20px;margin-bottom:10px;
+  }
+  .kw{
+    color:var(--red);font-weight:800;
+    text-decoration:underline dotted var(--red);text-decoration-thickness:3px;text-underline-offset:6px;
+    text-emphasis:filled dot;-webkit-text-emphasis:filled dot;
+  }
+  .hint{font-size:16px;color:var(--sub);margin-bottom:16px}
+  .duel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .team-panel{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+  .team-panel.left{border-color:var(--blue)}
+  .team-panel.right{border-color:var(--red)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:800;font-size:19px}
+  .team-panel.left .panel-head{color:var(--blue)}
+  .team-panel.right .panel-head{color:var(--red)}
+  .panel-status{font-size:14px;font-weight:500;color:var(--sub)}
+  .panel-status.right{color:var(--green);font-weight:800}
+  .panel-status.wrong{color:var(--red);font-weight:800}
+  .panel-status.muted{color:#999}
+  .options{display:grid;grid-template-columns:1fr;gap:10px}
+  .opt{
+    text-align:left;min-height:58px;border:2px solid var(--line);background:#fff;border-radius:12px;
+    padding:12px 16px;font-size:21px;cursor:pointer;color:var(--ink);transition:background .12s,border-color .12s;
+  }
+  .opt:hover:not(:disabled){background:#f7f3e8;border-color:var(--red)}
+  .opt:disabled{cursor:default;opacity:.78}
+  .opt.right{border-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:800;opacity:1}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:800;opacity:1}
+  .feedback{margin-top:16px;min-height:64px;font-size:18px;padding:12px 16px;border-radius:10px;background:#f3ecdb;color:var(--sub)}
+  .feedback.ok{background:var(--green-soft);color:var(--green);font-weight:700}
+  .feedback.no{background:var(--red-soft);color:var(--red)}
+  .feedback .ln{display:block;margin-top:4px;color:var(--ink);font-weight:500}
+  .next-row{display:flex;justify-content:flex-end;margin-top:16px}
+  .hidden{display:none!important}
+
+  .report-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);margin-bottom:18px}
+  .report-card h2{font-size:32px;margin:0 0 6px;color:var(--red)}
+  .report-card .sub{color:var(--sub);font-size:17px;margin:0 0 18px}
+  .summary-line{font-size:19px;font-weight:800;background:#f3ecdb;border-left:5px solid var(--red);padding:12px 16px;border-radius:8px;margin-bottom:18px}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+  .stat-box{border:2px solid var(--line);border-radius:14px;padding:16px}
+  .stat-box h3{margin:0 0 10px;font-size:22px}
+  .stat-row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0;font-size:17px}
+  .stat-row:last-child{border-bottom:0}
+  .stat-row b{font-size:19px}
+  .winner{text-align:center;font-size:30px;font-weight:800;color:var(--red);margin:12px 0 20px}
+  .report-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .item{border-bottom:1px dashed var(--line);padding:14px 0}
+  .item:last-child{border-bottom:0}
+  .item .no{display:inline-block;min-width:52px;font-weight:800;color:var(--red);font-size:18px}
+  .item .line{font-size:21px}
+  .item .meaning{margin-top:6px;color:var(--green);font-weight:700;font-size:17px}
+  .item .teams{margin-top:4px;color:var(--red);font-size:16px}
+  .empty{text-align:center;font-size:22px;color:var(--green);padding:30px 0}
+  .list-note{font-size:16px;color:var(--sub);margin-bottom:14px}
+
+  .overlay{position:fixed;inset:0;background:rgba(43,43,43,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+  .overlay.show{display:flex}
+  .modal{background:var(--card);border:3px solid var(--red);border-radius:18px;padding:28px;max-width:440px;width:100%;text-align:center}
+  .modal h2{margin:0 0 8px;font-size:28px;color:var(--red)}
+  .modal p{color:var(--sub);margin:0 0 20px;font-size:18px}
+
+  @media(max-width:760px){
+    .hero h1{font-size:30px}
+    .duel{grid-template-columns:1fr}
+    .sentence{font-size:25px}
+    .stem{font-size:22px}
+    .opt{font-size:19px}
+    .stat-grid{grid-template-columns:1fr}
+    .score-box{min-width:140px}
+  }
+  @media print{
+    body{background:#fff}
+    .report-actions,.no-print,button,.overlay{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .report-card{border:0;box-shadow:none;padding:0}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="startScreen" class="screen show">
+    <div class="hero">
+      <div class="seal">过秦论</div>
+      <h1>课下注释 · 男女队抢答闯关</h1>
+      <p>100 题 · 10 轮 · 同屏同时作答 · 先答对者得分</p>
+      <p>释义以统编版高中语文选择性必修中册课下注释为准</p>
+    </div>
+    <div class="start-card">
+      <h2>开局设置</h2>
+      <div class="setting-row">
+        <span>倒计时</span>
+        <div class="seg" id="timeChoices">
+          <button type="button" data-t="6" class="on">6 秒（默认）</button>
+          <button type="button" data-t="10">10 秒</button>
+          <button type="button" data-t="15">15 秒</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>两队位置</span>
+        <span id="sideText">左：男生队　右：女生队</span>
+        <button type="button" id="swapBtn" class="ghost">交换左右</button>
+      </div>
+      <p class="rule">
+        规则：两队答题区同时开放。先点对者得 10 分并结束本题；先点错的一队当场锁定，另一队可继续抢答。
+        答错 0 分、不扣分；倒计时归零无人答对则本题无人得分。答错与超时均进入错题池。
+      </p>
+      <div class="start-actions">
+        <button type="button" id="startBtn" class="big-btn">开始 PK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameScreen" class="screen">
+    <div class="topbar">
+      <div class="round-chip" id="roundText">第 1 / 10 轮</div>
+      <div class="score-pair">
+        <div class="score-box left"><div class="nm" id="leftNameTop">男生队</div><b id="leftScore">0</b></div>
+        <div class="score-box right"><div class="nm" id="rightNameTop">女生队</div><b id="rightScore">0</b></div>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span>题号进度</span><div class="bar"><i id="overallFill"></i></div><span id="qText">1 / 100</span></div>
+      <div class="bar-row"><span>本题倒计时</span><div class="bar time"><i id="timeFill"></i></div><span id="timeText">6 秒</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qmeta">
+        <span id="roundBadge">第 1 轮 · 第 1 题</span>
+        <span class="type-tag" id="typeBadge">重要实词</span>
+      </div>
+      <div class="stem" id="stemText">句中加点的“　”意思是——</div>
+      <div class="sentence" id="sentence"></div>
+      <div class="hint">两队同时作答 · 先答对者得分</div>
+      <div class="duel">
+        <div class="team-panel left" id="panelLeft">
+          <div class="panel-head"><span id="leftName">男生队</span><span class="panel-status" id="leftStatus">待作答</span></div>
+          <div class="options" id="leftOptions"></div>
+        </div>
+        <div class="team-panel right" id="panelRight">
+          <div class="panel-head"><span id="rightName">女生队</span><span class="panel-status" id="rightStatus">待作答</span></div>
+          <div class="options" id="rightOptions"></div>
+        </div>
+      </div>
+      <div class="feedback" id="feedback">两队答题区已开放，点击选项即判定。</div>
+      <div class="next-row"><button type="button" id="nextBtn" class="big-btn hidden">进入下一题</button></div>
+    </div>
+  </div>
+
+  <div id="reportScreen" class="screen">
+    <div id="reportBody"></div>
+  </div>
+
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">第 2 轮</h2>
+    <p id="modalText">准备进入第 11 题</p>
+    <button type="button" id="modalBtn" class="big-btn blue">开始第 11 题</button>
+  </div>
+</div>
+
+<script>
+const TEAM = {male:'男生队', female:'女生队'};
+const LETTERS = ['A','B','C'];
+
+const QUESTIONS = [
+  {q:'秦孝公据<span class="kw">崤函</span>之固，拥雍州之地。',o:['华山和函谷关','崤山和潼关','崤山和函谷关'],a:2,n:'崤函：崤山和函谷关。崤山在函谷关的东边，函谷关在今河南灵宝。',t:'文化常识'},
+  {q:'秦孝公据崤函之<span class="kw">固</span>，拥雍州之地。',o:['顽固不化','险固的地势','坚固的城池'],a:1,n:'固：险固的地势。',t:'重要实词'},
+  {q:'秦孝公据崤函之固，拥<span class="kw">雍州</span>之地。',o:['秦国的都城咸阳','泛指黄河以东地区','古九州之一，在今陕西中部、北部一带'],a:2,n:'雍州：古九州之一，在今陕西中部、北部及甘肃、青海部分地区。',t:'文化常识'},
+  {q:'君臣固守以<span class="kw">窥</span>周室。',o:['观察动静','窥伺、图谋','偷偷地看'],a:1,n:'窥：窥伺，这里指图谋。',t:'重要实词'},
+  {q:'内立法度，<span class="kw">务</span>耕织，修守战之具。',o:['务必','事务','致力于'],a:2,n:'务：致力于。',t:'一词多义'},
+  {q:'外<span class="kw">连衡</span>而斗诸侯。',o:['即“合纵”，联合六国对抗秦国','即“连横”，联合六国共同事奉秦国','连接横木以守卫边关'],a:1,n:'连衡：即“连横”，战国时张仪游说六国共同事奉秦国的一种策略，与“合纵”相对。',t:'文化常识'},
+  {q:'外连衡而<span class="kw">斗</span>诸侯。',o:['争斗','战斗','使……相斗（使动）'],a:2,n:'斗：使……相斗，使动用法。',t:'词类活用'},
+  {q:'于是秦人<span class="kw">拱手</span>而取西河之外。',o:['袖手旁观，不加干预','拱手行礼，表示谦让','两手合抱，形容毫不费力'],a:2,n:'拱手：两手合抱，形容毫不费力。',t:'重要实词'},
+  {q:'于是秦人拱手而取<span class="kw">西河之外</span>。',o:['指黄河以西的秦国本土','指秦国西部的边地','指魏国在黄河以西的地区'],a:2,n:'西河之外：指魏国在黄河以西的地区。',t:'文化常识'},
+  {q:'惠文、武、昭襄<span class="kw">蒙</span>故业，因遗策。',o:['蒙受','蒙蔽','继承'],a:2,n:'蒙：继承。蒙故业，继承已有的基业。',t:'重要实词'},
+
+  {q:'蒙故业，因<span class="kw">遗策</span>。',o:['前代遗留下来的策略','遗失了的计策','赠送的策书'],a:0,n:'遗策：前代遗留下来的策略。因遗策，沿袭前代的策略。',t:'重要实词'},
+  {q:'蒙故业，<span class="kw">因</span>遗策。',o:['沿袭','趁机','因为'],a:0,n:'因：沿袭。',t:'一词多义'},
+  {q:'南取汉中，西<span class="kw">举</span>巴、蜀。',o:['推举','举起','攻取'],a:2,n:'举：攻取。',t:'一词多义'},
+  {q:'东割<span class="kw">膏腴</span>之地，北收要害之郡。',o:['险要','广阔','肥沃'],a:2,n:'膏腴：肥沃。',t:'重要实词'},
+  {q:'诸侯恐惧，<span class="kw">会盟</span>而谋弱秦。',o:['会面商议','订立盟约的仪式','聚会结盟'],a:2,n:'会盟：聚会结盟。',t:'重要实词'},
+  {q:'诸侯恐惧，会盟而谋<span class="kw">弱</span>秦。',o:['衰弱','使……削弱（使动）','弱小'],a:1,n:'弱：使……弱，使动用法，即削弱秦国。',t:'词类活用'},
+  {q:'不<span class="kw">爱</span>珍器重宝肥饶之地。',o:['喜爱','吝惜','疼爱'],a:1,n:'爱：吝惜。',t:'古今异义'},
+  {q:'不爱珍器重宝肥饶之地，以<span class="kw">致</span>天下之士。',o:['导致','送达','招致，招纳'],a:2,n:'致：招致，招纳。',t:'重要实词'},
+  {q:'<span class="kw">合从</span>缔交，相与为一。',o:['即“合纵”，六国联合抗秦','联合从属的关系','即“连横”，六国事奉秦国'],a:0,n:'合从：即“合纵”，六国联合起来共同抗秦。“从”同“纵”。',t:'通假字'},
+  {q:'合从缔交，<span class="kw">相与</span>为一。',o:['互相、共同','结交','相互给予'],a:0,n:'相与为一：互相援助，成为一体。',t:'重要实词'},
+
+  {q:'<span class="kw">约从离衡</span>，兼韩、魏、燕、楚、齐、赵、宋、卫、中山之众。',o:['相约为合纵，离散秦国的连横','约束合纵，背离连横','约定合纵，离开衡山'],a:0,n:'约从离衡：相约为合纵，离散秦国的连横策略。离，使……离散。',t:'词类活用'},
+  {q:'约从离衡，<span class="kw">兼</span>韩、魏、燕、楚、齐、赵、宋、卫、中山之众。',o:['同时','兼并，联合','兼顾'],a:1,n:'兼：兼并，联合。',t:'重要实词'},
+  {q:'有宁越、徐尚、苏秦、杜赫之<span class="kw">属</span>为之谋。',o:['属于','这类人','家属'],a:1,n:'之属：这类人。属，类。下文“之徒”“之伦”义同。',t:'一词多义'},
+  {q:'齐明、周最……之徒<span class="kw">通其意</span>。',o:['通晓他们的意图','沟通他们的意见','通报他们的消息'],a:1,n:'通其意：沟通他们的意见。',t:'重要实词'},
+  {q:'吴起、孙膑……之伦<span class="kw">制其兵</span>。',o:['制约他们的军队','制造他们的兵器','统率他们的军队'],a:2,n:'制其兵：统率他们的军队。制，统率、指挥。',t:'重要实词'},
+  {q:'尝以十倍之地，百万之众，<span class="kw">叩关</span>而攻秦。',o:['攻打函谷关','叩拜守关的官吏','叩击关门，请求入关'],a:0,n:'叩关：攻打函谷关。叩，击、打。',t:'重要实词'},
+  {q:'秦人开关<span class="kw">延</span>敌，九国之师逡巡而不敢进。',o:['拖延','迎接，引进','延长'],a:1,n:'延：迎接，引进。延敌，迎击敌人。',t:'一词多义'},
+  {q:'九国之师，<span class="kw">逡巡</span>而不敢进。',o:['迟疑徘徊，欲行又止','迅速前进','后退逃跑'],a:0,n:'逡巡：迟疑徘徊，欲行又止。',t:'重要实词'},
+  {q:'秦无<span class="kw">亡矢遗镞</span>之费。',o:['丢失箭和箭头，指很小的耗费','死伤士兵','消耗兵器'],a:0,n:'亡矢遗镞：丢失箭和箭头，指很小的耗费。镞，箭头。',t:'重要实词'},
+  {q:'于是<span class="kw">从散约败</span>，争割地而赂秦。',o:['纵兵溃散，约期已过','随从散去，约定作废','合纵解散，盟约失败'],a:2,n:'从散约败：合纵解散，盟约失败。',t:'重要实词'},
+
+  {q:'秦有余力而制其弊，<span class="kw">追亡逐北</span>。',o:['追击阵亡的败兵','追击逃跑的败兵','追赶逃亡的北方人'],a:1,n:'追亡逐北：追击逃跑的败兵。亡，逃跑的人；北，败逃的人。',t:'重要实词'},
+  {q:'伏尸百万，流血漂<span class="kw">橹</span>。',o:['战车','大盾牌','船桨'],a:1,n:'橹：大盾牌。流血漂橹，血流成河，可以漂浮盾牌。',t:'重要实词'},
+  {q:'<span class="kw">因利乘便</span>，宰割天下，分裂山河。',o:['凭借有利的形势，趁着有利的时机','因小利而乘机行事','借便利而随便从事'],a:0,n:'因利乘便：凭借有利的形势，趁着有利的时机。',t:'重要实词'},
+  {q:'因利乘便，<span class="kw">宰割</span>天下。',o:['治理','分割','屠杀'],a:1,n:'宰割：分割。',t:'重要实词'},
+  {q:'强国<span class="kw">请服</span>，弱国入朝。',o:['请安服侍','请求服役','请求臣服'],a:2,n:'请服：请求臣服。',t:'重要实词'},
+  {q:'延及孝文王、庄襄王，<span class="kw">享国</span>之日浅。',o:['享受俸禄','在位','享有国家'],a:1,n:'享国：在位。享国之日浅，在位时间短。',t:'重要实词'},
+  {q:'及至始皇，<span class="kw">奋</span>六世之余烈。',o:['奋发','振作、发展','奋力'],a:1,n:'奋：振作、发展。奋六世之余烈，发展六世遗留下来的功业。',t:'重要实词'},
+  {q:'及至始皇，奋六世之余<span class="kw">烈</span>。',o:['烈士','功业','刚烈'],a:1,n:'烈：功业。',t:'重要实词'},
+  {q:'<span class="kw">振长策</span>而御宇内。',o:['举起马鞭，指用武力统治','挥动长鞭驱马前行','振动长策，号令天下'],a:0,n:'振长策而御宇内：举起马鞭来驾驭天下，指用武力统治各国。振，举起；策，马鞭子。',t:'重要实词'},
+  {q:'振长策而<span class="kw">御</span>宇内。',o:['驾驭、统治','抵御','防御'],a:0,n:'御：驾驭，这里指统治。',t:'一词多义'},
+
+  {q:'吞<span class="kw">二周</span>而亡诸侯。',o:['周朝和东周','战国七雄中的两个周国','东周和西周'],a:2,n:'二周：指东周和西周。',t:'文化常识'},
+  {q:'<span class="kw">履至尊而制六合</span>。',o:['登上帝位，控制天下','履行最高的礼节，控制六国','登上高位，统理天下'],a:0,n:'履至尊而制六合：登上帝位，控制天下。履，登上；六合，天地四方，指天下。',t:'重要实词'},
+  {q:'执<span class="kw">敲扑</span>而鞭笞天下。',o:['鞭子和板子','敲打和扑击','刑具，短的叫“敲”，长的叫“扑”'],a:2,n:'敲扑：刑具，短的叫“敲”，长的叫“扑”。',t:'文化常识'},
+  {q:'执敲扑而<span class="kw">鞭笞</span>天下。',o:['驱赶、放牧','用鞭子抽打（本义）','奴役、统治（这里指统治天下）'],a:2,n:'鞭笞：鞭打，这里指奴役、统治。',t:'词类活用'},
+  {q:'南取<span class="kw">百越</span>之地，以为桂林、象郡。',o:['一百个越族小国','古代南方越族各部落的总称','泛指南方百地'],a:1,n:'百越：古代南方越族各部落的总称。',t:'文化常识'},
+  {q:'百越之君，俯首系颈，<span class="kw">委命下吏</span>。',o:['把命令交给下属执行','把性命交给下级官吏，听任摆布','委派官吏去治理'],a:1,n:'委命下吏：把性命交给下级官吏，即听任他们摆布。',t:'重要实词'},
+  {q:'乃使蒙恬北筑长城而守<span class="kw">藩篱</span>。',o:['田地之间的界限','篱笆，这里指边境','诸侯的封国'],a:1,n:'藩篱：篱笆，这里指边境上的屏障。',t:'重要实词'},
+  {q:'<span class="kw">却</span>匈奴七百余里。',o:['退却','击退','推却'],a:1,n:'却：击退，使……退却。',t:'一词多义'},
+  {q:'胡人不敢南下而牧马，士不敢弯弓而<span class="kw">报怨</span>。',o:['报仇','报答恩情','诉说怨恨'],a:0,n:'报怨：报仇。',t:'重要实词'},
+  {q:'以<span class="kw">愚黔首</span>。',o:['百姓愚昧无知','使百姓愚昧（愚，使动）','愚弄百姓'],a:1,n:'愚黔首：使百姓愚昧。愚，使……愚昧，使动用法。',t:'词类活用'},
+
+  {q:'以愚<span class="kw">黔首</span>。',o:['秦时对百姓的称呼','平民中的长者','百姓中的头领'],a:0,n:'黔首：秦时对百姓的称呼。',t:'文化常识'},
+  {q:'<span class="kw">隳</span>名城，杀豪杰，收天下之兵。',o:['毁坏','攻占','坠毁'],a:0,n:'隳：毁坏。',t:'重要实词'},
+  {q:'收天下之<span class="kw">兵</span>，聚之咸阳。',o:['兵器','士兵','军队'],a:0,n:'兵：兵器。',t:'一词多义'},
+  {q:'<span class="kw">销锋镝</span>，铸以为金人十二。',o:['熔化铁制的器物','销售锋利的箭头','销毁兵器（锋，兵刃；镝，箭头）'],a:2,n:'销锋镝：销毁兵器。锋，兵刃；镝，箭头。',t:'重要实词'},
+  {q:'销锋镝，铸以为<span class="kw">金人</span>十二。',o:['铜人','守卫宫门的卫士','黄金铸造的人像'],a:0,n:'金人：铜人。',t:'文化常识'},
+  {q:'以<span class="kw">弱</span>天下之民。',o:['弱小','衰弱','使……削弱（使动）'],a:2,n:'弱：使……弱，使动用法。',t:'词类活用'},
+  {q:'<span class="kw">践华为城</span>，因河为池。',o:['越过华山划为城界','登临华山修筑城墙','据守华山作为城墙'],a:2,n:'践华为城：据守华山作为城墙。践，踏，这里指据守。',t:'词类活用'},
+  {q:'践华为城，<span class="kw">因河为池</span>。',o:['因为黄河而开凿水池','顺着黄河修筑水渠','凭借黄河作为护城河'],a:2,n:'因河为池：凭借黄河作为护城河。因，凭借。',t:'重要实词'},
+  {q:'据<span class="kw">亿丈之城</span>，临不测之渊，以为固。',o:['指长城','指华山','指咸阳城'],a:1,n:'亿丈之城：指华山。不测之渊：指黄河。',t:'重要实词'},
+  {q:'<span class="kw">信臣</span>精卒陈利兵而谁何。',o:['可靠的大臣','传递消息的臣子','守信的大臣'],a:0,n:'信臣：可靠的大臣。',t:'重要实词'},
+
+  {q:'信臣精卒陈利兵而<span class="kw">谁何</span>。',o:['缉查盘问','大声呵斥行人','谁敢奈何'],a:0,n:'谁何：缉查盘问。',t:'重要实词'},
+  {q:'自以为关中之固，<span class="kw">金城千里</span>。',o:['坚固的城池绵延千里','绵延千里的黄金城墙','价值千金的城池'],a:0,n:'金城千里：坚固的城池绵延千里。金城，坚固的城池。',t:'重要实词'},
+  {q:'始皇既没，余威震于<span class="kw">殊俗</span>。',o:['不同的风俗，指边远地区','习俗特殊的部落','特殊的礼节'],a:0,n:'殊俗：不同的风俗，指边远地区。',t:'重要实词'},
+  {q:'然陈涉<span class="kw">瓮牖绳枢</span>之子，氓隶之人。',o:['瓮形的窗户和绳结的门轴','制作陶瓮和绳索的工匠','用破瓮做窗户，用草绳系户枢，形容家境贫穷'],a:2,n:'瓮牖绳枢：用破瓮做窗户，用草绳系户枢，形容家里贫穷。牖，窗户；枢，门户开关的轴。',t:'重要实词'},
+  {q:'然陈涉瓮牖绳枢之子，<span class="kw">氓隶</span>之人。',o:['奴隶','流亡的百姓','下层人民'],a:2,n:'氓隶：下层人民。氓，民。',t:'重要实词'},
+  {q:'氓隶之人，而<span class="kw">迁徙之徒</span>也。',o:['被征发戍边的人','迁移居处的人','流亡在外的囚徒'],a:0,n:'迁徙之徒：被征发戍边的人。',t:'重要实词'},
+  {q:'才能不及<span class="kw">中人</span>。',o:['平常的人','中间的人','宫中的侍从'],a:0,n:'中人：平常的人。',t:'古今异义'},
+  {q:'非有仲尼、墨翟之贤，<span class="kw">陶朱、猗顿</span>之富。',o:['都是当时著名的富商','都是秦国的贵族','都是春秋时的贤人'],a:0,n:'陶朱、猗顿：都是当时著名的富商。',t:'文化常识'},
+  {q:'<span class="kw">蹑足行伍</span>之间，而倔起阡陌之中。',o:['行走在军队后面','脚步轻快地行军','置身于士兵之中'],a:2,n:'蹑足行伍之间：置身于士兵之中。蹑足，插足，参加。',t:'重要实词'},
+  {q:'蹑足行伍之间，而<span class="kw">倔起</span>阡陌之中。',o:['倔强','突然站起','兴起'],a:2,n:'倔起：兴起。倔起阡陌之中，从田野之中兴起。阡陌，田间小路，这里指田野。',t:'重要实词'},
+
+  {q:'率<span class="kw">疲弊</span>之卒，将数百之众。',o:['弊病丛生','疲惫困乏','疲于奔命'],a:1,n:'疲弊：疲惫困乏。',t:'重要实词'},
+  {q:'率疲弊之卒，<span class="kw">将</span>数百之众。',o:['将军','率领','将要'],a:1,n:'将：率领。',t:'一词多义'},
+  {q:'斩木为兵，<span class="kw">揭</span>竿为旗。',o:['揭开','揭发','举'],a:2,n:'揭：举。',t:'一词多义'},
+  {q:'天下<span class="kw">云集响应</span>，赢粮而景从。',o:['云气聚集，雷声相应','人群如云，呼声相应','像云一样聚集，像回声一样应和'],a:2,n:'云集响应：像云聚集一样聚集起来，像回声一样应和。响，回声。',t:'重要实词'},
+  {q:'天下云集响应，<span class="kw">赢</span>粮而景从。',o:['赢取','担负','盈余'],a:1,n:'赢：担负。',t:'一词多义'},
+  {q:'天下云集响应，赢粮而<span class="kw">景</span>从。',o:['同“影”，像影子一样','景色','日光'],a:0,n:'景：同“影”，像影子一样。',t:'通假字'},
+  {q:'<span class="kw">山东</span>豪俊遂并起而亡秦族矣。',o:['指崤山以东，即东方诸国','指泰山以东','指太行山以东'],a:0,n:'山东：指崤山以东，即东方诸国。',t:'文化常识'},
+  {q:'雍州之地，崤函之固，<span class="kw">自若</span>也。',o:['自然如此','自己若无其事','和过去一样'],a:2,n:'自若：和过去一样。',t:'重要实词'},
+  {q:'陈涉之位，<span class="kw">非尊于</span>齐、楚、燕、赵、韩、魏、宋、卫、中山之君也。',o:['并不敬重','并不尊崇','不比……尊贵（介词结构后置）'],a:2,n:'非尊于……：不比……更尊贵。介词结构后置句。',t:'特殊句式'},
+  {q:'<span class="kw">锄櫌棘矜</span>，非铦于钩戟长铩也。',o:['农具与兵器的总称','锄头和带刺的兵器','锄头、耰和棘木做的矛柄'],a:2,n:'锄櫌棘矜：锄头、耰和棘木做的矛柄。櫌，同“耰”，碎土平田的农具；棘，酸枣树；矜，矛柄。',t:'重要实词'},
+
+  {q:'锄櫌棘矜，非<span class="kw">铦</span>于钩戟长铩也。',o:['长短','锋利','沉重'],a:1,n:'铦：锋利。',t:'重要实词'},
+  {q:'锄櫌棘矜，非铦于<span class="kw">钩戟长铩</span>也。',o:['钩子和长戟','有钩的戟和长矛','带钩的兵器和长刀'],a:1,n:'钩戟长铩：有钩的戟和长矛。铩，长矛。',t:'文化常识'},
+  {q:'谪戍之众，非<span class="kw">抗</span>于九国之师也。',o:['高举','匹敌','抵抗'],a:1,n:'抗：匹敌，相当。',t:'重要实词'},
+  {q:'深谋远虑，行军用兵之道，非及<span class="kw">乡时</span>之士也。',o:['当时乡间的','先前，“乡”同“向”','乡里的人'],a:1,n:'乡时：先前。“乡”同“向”。',t:'通假字'},
+  {q:'试使山东之国与陈涉<span class="kw">度长絜大</span>，比权量力。',o:['丈量土地，比较大小','揣度长短，称量轻重','量量长短，比比大小'],a:2,n:'度长絜大：量量长短，比比大小。絜，衡量。',t:'重要实词'},
+  {q:'试使山东之国与陈涉度长絜大，<span class="kw">比权量力</span>。',o:['比较权势，较量力量','比较权力，衡量能力','权衡利弊得失'],a:0,n:'比权量力：比较权势，较量力量。',t:'重要实词'},
+  {q:'则不可<span class="kw">同年而语</span>矣。',o:['同一年所说的话','相提并论','在同一年谈论'],a:1,n:'同年而语：相提并论。',t:'重要实词'},
+  {q:'然秦以<span class="kw">区区</span>之地，致万乘之势。',o:['不重要','边远的地方','小'],a:2,n:'区区：小。',t:'重要实词'},
+  {q:'然秦以区区之地，致<span class="kw">万乘</span>之势。',o:['指天子（兵车万乘）','指诸侯（兵车千乘）','指大夫（兵车百乘）'],a:0,n:'万乘：指天子。古时一车四马为一乘，天子有兵车万乘。',t:'文化常识'},
+  {q:'<span class="kw">序</span>八州而朝同列。',o:['统辖，使有序','次序','排列'],a:0,n:'序：安置使有序，这里指统辖。序八州，统辖八州。',t:'词类活用'},
+
+  {q:'序八州而<span class="kw">朝</span>同列。',o:['朝廷','朝拜','使……朝见（使动）'],a:2,n:'朝：使……朝见，使动用法。',t:'词类活用'},
+  {q:'序八州而朝<span class="kw">同列</span>。',o:['同列的诸侯（指六国）','同等的行列','同朝的官员'],a:0,n:'同列：同列的诸侯。',t:'重要实词'},
+  {q:'然后以<span class="kw">六合为家</span>。',o:['把六国作为家','把天地四方作为家，即统一天下','把六合之地分封'],a:1,n:'以六合为家：把天地四方作为家，即统一天下。六合，天地四方。',t:'重要实词'},
+  {q:'以六合为家，<span class="kw">崤函为宫</span>。',o:['把崤山、函谷关一带作为宫殿','以崤函为都城','在崤函修建宫殿'],a:0,n:'崤函为宫：把崤山、函谷关一带作为宫殿。',t:'重要实词'},
+  {q:'<span class="kw">一夫作难</span>而七庙隳，身死人手。',o:['一次大的灾难','一个人发难，指陈涉起义','一个人起来作乱'],a:1,n:'一夫作难：一个人发难，指陈涉起义。',t:'重要实词'},
+  {q:'一夫作难而<span class="kw">七庙隳</span>，身死人手。',o:['七座庙被焚毁','宗庙毁灭，指国家灭亡','祖庙被迫迁移'],a:1,n:'七庙隳：宗庙毁灭，指国家灭亡。隳，毁坏。',t:'文化常识'},
+  {q:'一夫作难而七庙隳，<span class="kw">身死人手</span>。',o:['自己死在别人手里，指子婴被项羽所杀','死于战乱之中','被人暗中谋杀'],a:0,n:'身死人手：自己死在别人手里，指秦王子婴被项羽所杀。',t:'重要实词'},
+  {q:'身死人手，<span class="kw">为天下笑</span>者，何也？',o:['成为天下的笑柄（主动）','替天下人耻笑','被天下人耻笑（被动）'],a:2,n:'为天下笑：被天下人耻笑。为，表被动。',t:'特殊句式'},
+  {q:'仁义不施而<span class="kw">攻守之势异</span>也。',o:['攻守的方法不同了','攻和守的形势不同了','攻守两方的力量改变了'],a:1,n:'攻守之势异也：攻和守的形势不同了。',t:'重要实词'},
+  {q:'<span class="kw">仁义不施</span>而攻守之势异也。',o:['不施行仁义','仁义不能施与','仁义没有施舍'],a:0,n:'仁义不施：不施行仁义。',t:'重要实词'}
+];
+
+const TOTAL = QUESTIONS.length; // 共 100 题
+const ROUNDS = Math.ceil(TOTAL / 10);
+const SPLIT = Math.round(TOTAL / 20) * 10; // 阶段结算题数
+
+
+const $ = id => document.getElementById(id);
+
+let teamSide = {male:'left', female:'right'};
+let timeLimit = 6;
+let phase = 'start';
+let current = 0;
+let scores = {male:0, female:0};
+let results = [];
+let currentResult = null;
+let lockedTeams = new Set();
+let questionClosed = false;
+let processing = false;
+let pendingIndex = null;
+let timerId = null;
+let reportBack = 'final';
+
+function teamsBySide(){ return teamSide.male === 'left' ? ['male','female'] : ['female','male']; }
+function sideOf(team){ return teamSide[team] === 'left' ? 'Left' : 'Right'; }
+function optionsOf(team){ return $(sideOf(team).toLowerCase() + 'Options'); }
+function statusOf(team){ return $(sideOf(team).toLowerCase() + 'Status'); }
+function keywordOf(item){ const m = item.q.match(/class="kw">([^<]+)</); return m ? m[1] : ''; }
+
+function showScreen(id){
+  ['startScreen','gameScreen','reportScreen'].forEach(s => $(s).classList.remove('show'));
+  $(id).classList.add('show');
+}
+
+function updateSideLabels(){
+  const order = teamsBySide();
+  $('sideText').textContent = '左：' + TEAM[order[0]] + '　右：' + TEAM[order[1]];
+  $('leftNameTop').textContent = TEAM[order[0]];
+  $('rightNameTop').textContent = TEAM[order[1]];
+  $('leftName').textContent = TEAM[order[0]];
+  $('rightName').textContent = TEAM[order[1]];
+  $('leftScore').textContent = scores[order[0]];
+  $('rightScore').textContent = scores[order[1]];
+}
+
+function stopTimer(){
+  if(timerId !== null){ clearInterval(timerId); timerId = null; }
+}
+
+function startTimer(){
+  stopTimer();
+  let timeLeft = timeLimit;
+  const fill = $('timeFill');
+  fill.style.transition = 'none';
+  fill.style.width = '100%';
+  void fill.offsetWidth;
+  fill.style.transition = 'width ' + timeLimit + 's linear';
+  fill.style.width = '0%';
+  $('timeText').textContent = timeLimit + ' 秒';
+  timerId = setInterval(() => {
+    timeLeft--;
+    $('timeText').textContent = Math.max(timeLeft, 0) + ' 秒';
+    if(timeLeft <= 0){
+      stopTimer();
+      settleNoAnswer();
+    }
+  }, 1000);
+}
+
+function renderQuestion(){
+  stopTimer();
+  phase = 'question';
+  questionClosed = false;
+  processing = false;
+  lockedTeams = new Set();
+  currentResult = {index:current, winner:null, outcome:null, attempts:[]};
+
+  const item = QUESTIONS[current];
+  const round = Math.floor(current / 10) + 1;
+  $('roundText').textContent = '第 ' + round + ' / ' + ROUNDS + ' 轮';
+  $('roundBadge').textContent = '第 ' + round + ' 轮 · 第 ' + (current + 1) + ' 题';
+  $('qText').textContent = (current + 1) + ' / ' + TOTAL;
+  $('overallFill').style.width = ((current + 1) / TOTAL * 100) + '%';
+  $('typeBadge').textContent = item.t;
+  $('stemText').textContent = '句中加点的“' + keywordOf(item) + '”意思是——';
+  $('sentence').innerHTML = item.q;
+  $('feedback').className = 'feedback';
+  $('feedback').textContent = '两队答题区已开放，点击选项即判定。';
+  $('nextBtn').classList.add('hidden');
+
+  ['Left','Right'].forEach(side => {
+    const team = teamsBySide()[side === 'Left' ? 0 : 1];
+    const status = $(side.toLowerCase() + 'Status');
+    status.textContent = '待作答';
+    status.className = 'panel-status';
+    const box = $(side.toLowerCase() + 'Options');
+    box.innerHTML = '';
+    item.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = LETTERS[i] + '. ' + text;
+      b.addEventListener('click', () => handleChoice(team, i));
+      box.appendChild(b);
+    });
+  });
+
+  updateSideLabels();
+  startTimer();
+}
+
+function setStatus(team, text, cls){
+  const s = statusOf(team);
+  s.textContent = text;
+  s.className = 'panel-status' + (cls ? ' ' + cls : '');
+}
+
+function markCorrectInPanel(team, answerIndex){
+  optionsOf(team).querySelectorAll('.opt').forEach((b, idx) => {
+    b.disabled = true;
+    if(idx === answerIndex) b.classList.add('right');
+  });
+}
+
+function handleChoice(team, i){
+  if(phase !== 'question' || questionClosed || processing || lockedTeams.has(team)) return;
+  processing = true;
+  const item = QUESTIONS[current];
+  const correct = i === item.a;
+  currentResult.attempts.push({team:team, chosen:i, correct:correct});
+
+  if(correct){
+    questionClosed = true;
+    stopTimer();
+    currentResult.winner = team;
+    currentResult.outcome = 'correct';
+    scores[team] += 10;
+    results[current] = currentResult;
+
+    const other = team === 'male' ? 'female' : 'male';
+    markCorrectInPanel(team, item.a);
+    markCorrectInPanel(other, item.a);
+    setStatus(team, '√ 正确 +10', 'right');
+    if(!lockedTeams.has(other)) setStatus(other, '未抢到', 'muted');
+
+    $('feedback').className = 'feedback ok';
+    $('feedback').innerHTML =
+      '<span>√ 正确 · ' + TEAM[team] + '先答对，得 10 分</span>' +
+      '<span class="ln">正确答案：' + LETTERS[item.a] + '. ' + item.o[item.a] + '</span>' +
+      '<span class="ln">' + item.n + '</span>';
+    updateSideLabels();
+    phase = 'settled';
+    showNextButton();
+  }else{
+    lockedTeams.add(team);
+    const btns = optionsOf(team).querySelectorAll('.opt');
+    btns.forEach(b => b.disabled = true);
+    btns[i].classList.add('wrong');
+    setStatus(team, '答错 · 已锁定', 'wrong');
+    $('feedback').className = 'feedback no';
+    $('feedback').textContent = TEAM[team] + '答错，本队已锁定；另一队仍可继续抢答。';
+    if(lockedTeams.size === 2) settleNoAnswer();
+  }
+  processing = false;
+}
+
+function settleNoAnswer(){
+  if(questionClosed) return;
+  questionClosed = true;
+  stopTimer();
+  const item = QUESTIONS[current];
+  currentResult.winner = null;
+  currentResult.outcome = 'noanswer';
+  results[current] = currentResult;
+
+  teamsBySide().forEach(team => {
+    markCorrectInPanel(team, item.a);
+    if(!lockedTeams.has(team)) setStatus(team, '超时未答', 'muted');
+  });
+
+  $('feedback').className = 'feedback no';
+  $('feedback').innerHTML =
+    '<span>本题无人抢答成功。' + (currentResult.attempts.length ? '两队均有失误或超时。' : '两队均未作答，超时。') + '</span>' +
+    '<span class="ln">正确答案：' + LETTERS[item.a] + '. ' + item.o[item.a] + '</span>' +
+    '<span class="ln">' + item.n + '</span>';
+  phase = 'settled';
+  showNextButton();
+}
+
+function showNextButton(){
+  const btn = $('nextBtn');
+  btn.classList.remove('hidden');
+  if(current === SPLIT - 1) btn.textContent = '查看阶段结算';
+  else if(current === TOTAL - 1) btn.textContent = '查看总结算';
+  else btn.textContent = '进入下一题';
+}
+
+function goNext(){
+  if(phase !== 'settled') return;
+  const next = current + 1;
+  if(current === SPLIT - 1){ showReport('stage'); return; }
+  if(current === TOTAL - 1){ showReport('final'); return; }
+  if(next % 10 === 0){ showRoundModal(Math.floor(next / 10) + 1, next); return; }
+  current = next;
+  renderQuestion();
+}
+
+function showRoundModal(roundNum, index){
+  pendingIndex = index;
+  $('modalTitle').textContent = '第 ' + roundNum + ' 轮';
+  $('modalText').textContent = '准备进入第 ' + (index + 1) + ' 题';
+  $('modalBtn').textContent = '开始第 ' + (index + 1) + ' 题';
+  $('overlay').classList.add('show');
+}
+
+function computeStats(limit){
+  const arr = results.slice(0, limit).filter(Boolean);
+  const stat = {male:{right:0,wrong:0,missed:0}, female:{right:0,wrong:0,missed:0}, noanswer:0};
+  arr.forEach(r => {
+    r.attempts.forEach(a => {
+      if(a.correct) stat[a.team].right++;
+      else stat[a.team].wrong++;
+    });
+    if(r.outcome === 'noanswer'){
+      stat.noanswer++;
+    }else if(r.winner){
+      const other = r.winner === 'male' ? 'female' : 'male';
+      stat[other].missed++;
+    }
+  });
+  stat.totalRight = stat.male.right + stat.female.right;
+  stat.totalWrong = stat.male.wrong + stat.female.wrong;
+  stat.scores = {male:scores.male, female:scores.female};
+  return stat;
+}
+
+function rate(s){
+  const n = s.right + s.wrong;
+  return n ? Math.round(s.right / n * 100) + '%' : '0%';
+}
+
+function statBoxes(stat){
+  return ['male','female'].map(team =>
+    '<div class="stat-box"><h3 style="color:' + (team === 'male' ? 'var(--blue)' : 'var(--red)') + '">' + TEAM[team] + '</h3>' +
+    '<div class="stat-row"><span>当前分数</span><b>' + stat.scores[team] + '</b></div>' +
+    '<div class="stat-row"><span>抢答成功</span><b>' + stat[team].right + '</b></div>' +
+    '<div class="stat-row"><span>失误</span><b>' + stat[team].wrong + '</b></div>' +
+    '<div class="stat-row"><span>未抢到</span><b>' + stat[team].missed + '</b></div>' +
+    '<div class="stat-row"><span>命中率</span><b>' + rate(stat[team]) + '</b></div></div>'
+  ).join('');
+}
+
+function wrongEntries(limit){
+  const out = [];
+  results.slice(0, limit).forEach((r, i) => {
+    if(!r) return;
+    const wrongs = r.attempts.filter(a => !a.correct);
+    if(wrongs.length || r.outcome === 'noanswer') out.push({index:i, wrongs:wrongs});
+  });
+  return out;
+}
+
+function winnerText(stat){
+  if(stat.scores.male > stat.scores.female) return '男生队胜出';
+  if(stat.scores.female > stat.scores.male) return '女生队胜出';
+  return '两队战成平局';
+}
+
+function showReport(kind, limit, back){
+  stopTimer();
+  phase = kind;
+  reportBack = back || 'final';
+  const label = {stage:'阶段结算', final:'总结算', wrong:'错题汇总', list:'题面清单'}[kind];
+  let html = '';
+
+  if(kind === 'stage'){
+    const stat = computeStats(SPLIT);
+    html =
+      '<div class="report-card"><h2>第 1—' + SPLIT + ' 题 阶段结算</h2>' +
+      '<p class="sub">只统计前 ' + SPLIT + ' 题，不与后面题数叠加</p>' +
+      '<div class="summary-line">前 ' + SPLIT + ' 题抢答成功 ' + stat.totalRight + ' 次、失误 ' + stat.totalWrong + ' 次、无人抢答 ' + stat.noanswer + ' 题。</div>' +
+      '<div class="stat-grid">' + statBoxes(stat) + '</div>' +
+      '<div class="report-actions">' +
+      '<button type="button" class="big-btn" data-action="wrong" data-limit="' + SPLIT + '" data-back="stage">查看错题汇总</button>' +
+      '<button type="button" class="big-btn green" data-action="continue51">开始下一轮PK（第 ' + (SPLIT + 1) + ' 题）</button>' +
+      '<button type="button" class="big-btn blue" data-action="home">返回首页</button>' +
+      '</div></div>';
+  }else if(kind === 'final'){
+    const stat = computeStats(TOTAL);
+    html =
+      '<div class="report-card"><h2>闯关结束</h2>' +
+      '<p class="sub">全部 ' + TOTAL + ' 题战况 · 整场累计</p>' +
+      '<div class="winner">' + winnerText(stat) + '</div>' +
+      '<div class="summary-line">全场抢答成功 ' + stat.totalRight + ' 次、失误 ' + stat.totalWrong + ' 次、无人抢答 ' + stat.noanswer + ' 题。</div>' +
+      '<div class="stat-grid">' + statBoxes(stat) + '</div>' +
+      '<div class="report-actions">' +
+      '<button type="button" class="big-btn" data-action="wrong" data-limit="' + TOTAL + '" data-back="final">查看错题汇总</button>' +
+      '<button type="button" class="big-btn green" data-action="list" data-limit="' + TOTAL + '" data-back="final">查看题面清单</button>' +
+      '<button type="button" class="big-btn blue" data-action="home">重新开始</button>' +
+      '<button type="button" class="big-btn" data-action="newgame">开始下一轮PK</button>' +
+      '</div></div>';
+  }else if(kind === 'wrong'){
+    const n = limit || SPLIT;
+    const entries = wrongEntries(n);
+    html =
+      '<div class="report-card"><h2>错题汇总</h2>' +
+      '<p class="sub">已完成 ' + n + ' 题 · 按轮次顺序排列 · 不做二次作答</p>' +
+      (entries.length ? entries.map(e => {
+        const item = QUESTIONS[e.index];
+        const detail = e.wrongs.length
+          ? e.wrongs.map(a => TEAM[a.team] + '选 ' + LETTERS[a.chosen] + '（错误）').join('；')
+          : '无人抢答（超时）';
+        return '<div class="item"><span class="no">' + (e.index + 1) + '.</span>' +
+          '<div class="line">' + item.q + '</div>' +
+          '<div class="meaning">正确释义：' + LETTERS[item.a] + '. ' + item.o[item.a] + '　' + item.n + '</div>' +
+          '<div class="teams">作答情况：' + detail + '</div></div>';
+      }).join('') : '<div class="empty">本班全对，无错题</div>') +
+      '<div class="report-actions">' +
+      '<button type="button" class="big-btn green" data-action="list" data-limit="' + n + '" data-back="wrong">查看题面清单</button>' +
+      '<button type="button" class="big-btn blue" data-action="back" data-target="' + reportBack + '">返回结算</button>' +
+      '</div></div>';
+  }else if(kind === 'list'){
+    const n = limit || SPLIT;
+    html =
+      '<div class="report-card"><h2>题面清单（无答案）</h2>' +
+      '<p class="sub">已完成 ' + n + ' 题 · 共 ' + n + ' 条 · 仅显示句子与题号</p>' +
+      '<div id="listContent">' +
+      QUESTIONS.slice(0, n).map((item, i) =>
+        '<div class="item"><span class="no">' + (i + 1) + '.</span><span class="line">' + item.q + '</span></div>'
+      ).join('') +
+      '</div>' +
+      '<div class="report-actions no-print">' +
+      '<button type="button" class="big-btn" data-action="copy">复制题面</button>' +
+      '<button type="button" class="big-btn green" data-action="print">打印题面</button>' +
+      '<button type="button" class="big-btn blue" data-action="back" data-target="' + reportBack + '">返回</button>' +
+      '</div></div>';
+  }
+
+  $('reportBody').innerHTML = '<div class="list-note no-print">当前页面：' + label + '</div>' + html;
+  showScreen('reportScreen');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function resetData(){
+  stopTimer();
+  scores = {male:0, female:0};
+  results = [];
+  current = 0;
+  currentResult = null;
+  lockedTeams = new Set();
+  questionClosed = false;
+  processing = false;
+  phase = 'start';
+  updateSideLabels();
+}
+
+function startGame(){
+  resetData();
+  phase = 'question';
+  showScreen('gameScreen');
+  renderQuestion();
+}
+
+function copyList(){
+  const lines = Array.from(document.querySelectorAll('#listContent .item')).map(el => el.textContent.trim());
+  const text = lines.join('\n');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => alert('题面已复制到剪贴板')).catch(() => fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); alert('题面已复制到剪贴板'); }
+  catch(e){ alert('复制失败，请手动选择文本'); }
+  document.body.removeChild(ta);
+}
+
+$('timeChoices').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]');
+  if(!b) return;
+  timeLimit = parseInt(b.dataset.t, 10);
+  $('timeChoices').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+
+$('swapBtn').addEventListener('click', () => {
+  teamSide.male = teamSide.male === 'left' ? 'right' : 'left';
+  teamSide.female = teamSide.female === 'left' ? 'right' : 'left';
+  updateSideLabels();
+});
+
+$('startBtn').addEventListener('click', startGame);
+$('nextBtn').addEventListener('click', goNext);
+$('modalBtn').addEventListener('click', () => {
+  $('overlay').classList.remove('show');
+  if(pendingIndex !== null){
+    current = pendingIndex;
+    pendingIndex = null;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
+
+$('reportBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if(!b) return;
+  const action = b.dataset.action;
+  const limit = parseInt(b.dataset.limit || String(TOTAL), 10);
+  const back = b.dataset.back || 'final';
+  if(action === 'wrong'){ reportBack = back; showReport('wrong', limit, back); }
+  else if(action === 'list'){ reportBack = back; showReport('list', limit, back); }
+  else if(action === 'continue51'){ showRoundModal(Math.floor(SPLIT / 10) + 1, SPLIT); }
+  else if(action === 'back'){
+    const target = b.dataset.target;
+    if(target === 'stage' || target === 'final') showReport(target);
+    else if(target === 'wrong') showReport('wrong', SPLIT, 'stage');
+  }
+  else if(action === 'home'){ resetData(); showScreen('startScreen'); }
+  else if(action === 'newgame'){ startGame(); }
+  else if(action === 'copy'){ copyList(); }
+  else if(action === 'print'){ window.print(); }
+});
+
+updateSideLabels();
+</script>
+</body>
+</html>
